@@ -40,6 +40,8 @@ msevents session BRK155
 msevents refresh
 msevents refresh --event build-2026
 msevents status
+msevents portfolio ingest --source ./docs ./src
+msevents portfolio query --query "requirements" --ext md
 ```
 
 Available commands:
@@ -57,13 +59,36 @@ Available commands:
   - `--event <id>` check a specific event only
   - `--force` bypass conditional revalidation and re-fetch unconditionally
 - `status` shows what's cached and how fresh it is.
+- `portfolio ingest` scans local files and writes a JSON catalog that can feed downstream ingestion/compression tooling.
+  - `--source <path...>` one or more local files/directories to scan (required)
+  - `--out <path>` output JSON path (default: `portfolio-catalog.json`)
+  - `--chunk-bytes <n>` logical chunk size used to compute `chunkCount` (default: 4096)
+  - `--max-file-size-mb <n>` skip files larger than this threshold in MB (default: 16)
+  - `--include <glob...>` include only matching paths (example: `**/*.md`)
+  - `--exclude <glob...>` exclude matching paths (example: `**/*.mp4`)
+  - `--embed` generate embeddings for each catalog item
+  - `--embedding-provider <provider>` embedding provider when `--embed` is set (`local` or `openai`, default: `local`)
+  - `--embedding-model <name>` model name used by the provider (default: `text-embedding-3-large`)
+  - `--json` print the generated catalog JSON to stdout
+- `portfolio query` searches an existing portfolio catalog.
+  - `--catalog <path>` catalog JSON path (default: `portfolio-catalog.json`)
+  - `--query <text>` text query over item path and keywords
+  - `--source <name>` filter by source
+  - `--ext <extension>` filter by extension (`md`, `ts`, `json`)
+  - `--limit <n>` max results (default: 10)
+  - `--json` output structured JSON
 
 The `sessions` and `session` commands output human-readable text by default. Pass `--json` to get structured JSON, which is useful for piping to agents or other tools:
 
 ```bash
 msevents sessions --query "Foundry" --json | jq '.[].title'
 msevents session BRK155 --json
+msevents portfolio ingest --source ./skills --json
+msevents portfolio ingest --source ./skills --include "**/*.md" --embed
+msevents portfolio query --catalog ./portfolio-catalog.json --query "camera" --limit 5
 ```
+
+For `--embedding-provider openai`, set `OPENAI_API_KEY` in your environment. Do not pass tokens on the command line or store them in scripts.
 
 ## Supported events
 

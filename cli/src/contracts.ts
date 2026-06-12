@@ -76,3 +76,36 @@ export interface SearchResult {
   session: Session;
   score: number;
 }
+
+export interface PortfolioItem {
+  source: string;
+  path: string;
+  extension: string;
+  sizeBytes: number;
+  modifiedAt: string;
+  sha256: string;
+  chunkCount: number;
+  keywords: string[];
+  embedding?: number[];
+}
+
+export interface PortfolioCatalog {
+  generatedAt: string;
+  workspace: string;
+  chunkBytes: number;
+  maxFileSizeBytes: number;
+  sources: string[];
+  embeddingProvider?: 'none' | 'local' | 'openai';
+  embeddingModel?: string;
+  stats: {
+    filesIndexed: number;
+    filesSkipped: number;
+    totalBytes: number;
+  };
+  items: PortfolioItem[];
+}
+
+export interface PortfolioQueryResult {
+  item: PortfolioItem;
+  score: number;
+}

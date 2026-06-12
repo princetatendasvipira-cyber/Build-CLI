@@ -1,0 +1,291 @@
+{
+  "generatedAt": "2026-05-19T13:26:52.737Z",
+  "workspace": "/workspaces/Build-CLI/cli",
+  "chunkBytes": 4096,
+  "maxFileSizeBytes": 16777216,
+  "sources": [
+    "./src",
+    "./test"
+  ],
+  "embeddingProvider": "none",
+  "embeddingModel": "text-embedding-3-large",
+  "stats": {
+    "filesIndexed": 20,
+    "filesSkipped": 1,
+    "totalBytes": 76202
+  },
+  "items": [
+    {
+      "source": "src",
+      "path": "src/commands/common.ts",
+      "extension": "ts",
+      "sizeBytes": 2166,
+      "modifiedAt": "2026-05-19T13:09:26.964Z",
+      "sha256": "4dd33491e4547cde3b4a6a296c9fa11e5fd26fabebad6dffad50eef1df007b7a",
+      "chunkCount": 1,
+      "keywords": [
+        "src",
+        "commands",
+        "common"
+      ]
+    },
+    {
+      "source": "src",
+      "path": "src/commands/portfolio.ts",
+      "extension": "ts",
+      "sizeBytes": 2919,
+      "modifiedAt": "2026-05-19T13:23:12.817Z",
+      "sha256": "146fc221eaa2b27119a207f9d4daa4d0bfe1dd088c1745eb9214adfc1d24d1a9",
+      "chunkCount": 1,
+      "keywords": [
+        "src",
+        "commands",
+        "portfolio"
+      ]
+    },
+    {
+      "source": "src",
+      "path": "src/commands/refresh.ts",
+      "extension": "ts",
+      "sizeBytes": 858,
+      "modifiedAt": "2026-05-19T13:09:26.964Z",
+      "sha256": "a85f604751d5aa34ffb8437b07434929ce4bff8501f7265ffa9cc589442937b9",
+      "chunkCount": 1,
+      "keywords": [
+        "src",
+        "commands",
+        "refresh"
+      ]
+    },
+    {
+      "source": "src",
+      "path": "src/commands/session.ts",
+      "extension": "ts",
+      "sizeBytes": 531,
+      "modifiedAt": "2026-05-19T13:09:26.964Z",
+      "sha256": "3b88f3753d6f5fe049c89345031deab76d3ad9c45cfaa0fbfe456d0f8cc7d111",
+      "chunkCount": 1,
+      "keywords": [
+        "src",
+        "commands",
+        "session"
+      ]
+    },
+    {
+      "source": "src",
+      "path": "src/commands/sessions.ts",
+      "extension": "ts",
+      "sizeBytes": 525,
+      "modifiedAt": "2026-05-19T13:09:26.964Z",
+      "sha256": "23a47f81d8d7fec89dabf83e1e128d6ce77b4a025bdbb923f07fea3471cca898",
+      "chunkCount": 1,
+      "keywords": [
+        "src",
+        "commands",
+        "sessions"
+      ]
+    },
+    {
+      "source": "src",
+      "path": "src/commands/status.ts",
+      "extension": "ts",
+      "sizeBytes": 280,
+      "modifiedAt": "2026-05-19T13:09:26.964Z",
+      "sha256": "6ac2264a264b3916116083431ab83f798599e3e3556c73f4ea5b977eb4434074",
+      "chunkCount": 1,
+      "keywords": [
+        "src",
+        "commands",
+        "status"
+      ]
+    },
+    {
+      "source": "src",
+      "path": "src/config.ts",
+      "extension": "ts",
+      "sizeBytes": 497,
+      "modifiedAt": "2026-05-19T13:09:26.964Z",
+      "sha256": "ee005e7c3dbe865dd14bdcecbd688b5df35d7d9022656a5f73c6b0285ad3c22e",
+      "chunkCount": 1,
+      "keywords": [
+        "src",
+        "config"
+      ]
+    },
+    {
+      "source": "src",
+      "path": "src/contracts.ts",
+      "extension": "ts",
+      "sizeBytes": 2887,
+      "modifiedAt": "2026-05-19T13:22:22.979Z",
+      "sha256": "8b75a3f7cadfc60b86ad9bdb03603f8f0f48170fd7722950bcfc15e5bc4c7785",
+      "chunkCount": 1,
+      "keywords": [
+        "src",
+        "contracts"
+      ]
+    },
+    {
+      "source": "src",
+      "path": "src/data/cache.ts",
+      "extension": "ts",
+      "sizeBytes": 10158,
+      "modifiedAt": "2026-05-19T13:09:26.964Z",
+      "sha256": "79b73606e40226187b2f140a8d133d06fc82a06718f4afadb574b6f8f4385f7e",
+      "chunkCount": 3,
+      "keywords": [
+        "src",
+        "data",
+        "cache"
+      ]
+    },
+    {
+      "source": "src",
+      "path": "src/data/normalize.ts",
+      "extension": "ts",
+      "sizeBytes": 2291,
+      "modifiedAt": "2026-05-19T13:09:26.964Z",
+      "sha256": "3c1fac1d8c91aa8d09f3b71fcd3a1a88b4bf9d3d19ec9a6f2bb3a90b8c951330",
+      "chunkCount": 1,
+      "keywords": [
+        "src",
+        "data",
+        "normalize"
+      ]
+    },
+    {
+      "source": "src",
+      "path": "src/data/portfolio.ts",
+      "extension": "ts",
+      "sizeBytes": 8873,
+      "modifiedAt": "2026-05-19T13:22:59.168Z",
+      "sha256": "64fc260ae18acbbe590ce62226671f52f3572ffaa51a43462204e0c0a567b8c8",
+      "chunkCount": 3,
+      "keywords": [
+        "src",
+        "data",
+        "portfolio"
+      ]
+    },
+    {
+      "source": "src",
+      "path": "src/errors.ts",
+      "extension": "ts",
+      "sizeBytes": 366,
+      "modifiedAt": "2026-05-19T13:09:26.964Z",
+      "sha256": "d282eeb7b1e464dbd9386722c2465b691ff56b5d24bf0f6d611ffc6475ee16cd",
+      "chunkCount": 1,
+      "keywords": [
+        "src",
+        "errors"
+      ]
+    },
+    {
+      "source": "src",
+      "path": "src/index.ts",
+      "extension": "ts",
+      "sizeBytes": 7057,
+      "modifiedAt": "2026-05-19T13:23:32.292Z",
+      "sha256": "9d6cbf267f15747b26c16db7af436301af9ffbb4c3f700cf529c92cc95fc538b",
+      "chunkCount": 2,
+      "keywords": [
+        "src",
+        "index"
+      ]
+    },
+    {
+      "source": "src",
+      "path": "src/output/format.ts",
+      "extension": "ts",
+      "sizeBytes": 3910,
+      "modifiedAt": "2026-05-19T13:09:26.964Z",
+      "sha256": "5070f51a0fd9f8b27117e14504270a0cc3279449e3f11d5b9c15ceda84de784c",
+      "chunkCount": 1,
+      "keywords": [
+        "src",
+        "output",
+        "format"
+      ]
+    },
+    {
+      "source": "src",
+      "path": "src/search/index.ts",
+      "extension": "ts",
+      "sizeBytes": 4840,
+      "modifiedAt": "2026-05-19T13:09:26.964Z",
+      "sha256": "ab32a62945691cc20485b3258e0dab5586ebee05c25e09663088adee5a7e10c0",
+      "chunkCount": 2,
+      "keywords": [
+        "src",
+        "search",
+        "index"
+      ]
+    },
+    {
+      "source": "test",
+      "path": "test/cache.test.ts",
+      "extension": "ts",
+      "sizeBytes": 16196,
+      "modifiedAt": "2026-05-19T13:09:26.964Z",
+      "sha256": "5a73fa8846b0c27b0e9c4e6cb791b1b211331742275bcf01a93f72af730dc159",
+      "chunkCount": 4,
+      "keywords": [
+        "test",
+        "cache"
+      ]
+    },
+    {
+      "source": "test",
+      "path": "test/normalize.test.ts",
+      "extension": "ts",
+      "sizeBytes": 3464,
+      "modifiedAt": "2026-05-19T13:09:26.965Z",
+      "sha256": "3a1e85b8dcc2893b2e37858ca77e981833ac4d90ff80b7985b18b01e51a0567d",
+      "chunkCount": 1,
+      "keywords": [
+        "test",
+        "normalize"
+      ]
+    },
+    {
+      "source": "test",
+      "path": "test/portfolio.test.ts",
+      "extension": "ts",
+      "sizeBytes": 4211,
+      "modifiedAt": "2026-05-19T13:23:51.959Z",
+      "sha256": "36d21988bdc2c9ebedddf365aa011683fd3ead1aa2e99f27101c60aeb02120d4",
+      "chunkCount": 2,
+      "keywords": [
+        "test",
+        "portfolio"
+      ]
+    },
+    {
+      "source": "test",
+      "path": "test/search.test.ts",
+      "extension": "ts",
+      "sizeBytes": 3188,
+      "modifiedAt": "2026-05-19T13:09:26.965Z",
+      "sha256": "b5254cb7271849f1771f72123435ed7533345a7226b277e5c5b3743e9129c874",
+      "chunkCount": 1,
+      "keywords": [
+        "test",
+        "search"
+      ]
+    },
+    {
+      "source": "test",
+      "path": "test/validate-event.test.ts",
+      "extension": "ts",
+      "sizeBytes": 985,
+      "modifiedAt": "2026-05-19T13:09:26.965Z",
+      "sha256": "60d2372d29383cd2e749c623eadf1de5284297da082fbddceaa2de6013c5077b",
+      "chunkCount": 1,
+      "keywords": [
+        "test",
+        "validate",
+        "event"
+      ]
+    }
+  ]
+}

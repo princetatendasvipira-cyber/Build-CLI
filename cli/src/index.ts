@@ -6,6 +6,7 @@ import { refresh } from './commands/refresh.js';
 import { sessions } from './commands/sessions.js';
 import { session } from './commands/session.js';
 import { status } from './commands/status.js';
+import { ingestPortfolio, queryPortfolio } from './commands/portfolio.js';
 import { validateEventId } from './commands/common.js';
 import { KNOWN_EVENTS } from './config.js';
 
@@ -113,6 +114,73 @@ Examples:
   $ msevents status --json`)
   .action(async (opts: { json: boolean }) => {
     await status(opts);
+  });
+
+const portfolioCmd = program
+  .command('portfolio')
+  .description('Build a local file catalog for ingestion/compression pipelines');
+
+portfolioCmd
+  .command('ingest')
+  .description('Scan local sources and generate a JSON portfolio catalog')
+  .requiredOption('--source <path...>', 'One or more files/directories to scan')
+  .option('--out <path>', 'Output catalog path', 'portfolio-catalog.json')
+  .option('--chunk-bytes <n>', 'Logical chunk size for chunkCount', '4096')
+  .option('--max-file-size-mb <n>', 'Skip files larger than this size in MB', '16')
+  .option('--include <glob...>', 'Only include paths matching glob patterns (example: "**/*.md")')
+  .option('--exclude <glob...>', 'Exclude paths matching glob patterns (example: "**/*.mp4")')
+  .option('--embed', 'Generate embeddings for each catalog item', false)
+  .option(
+    '--embedding-provider <provider>',
+    'Embedding provider when --embed is set (local|openai)',
+    'local',
+  )
+  .option('--embedding-model <name>', 'Embedding model name (used by provider)', 'text-embedding-3-large')
+  .option('--json', 'Print generated catalog JSON to stdout', false)
+  .addHelpText('after', `
+Examples:
+  $ msevents portfolio ingest --source ./docs ./src
+  $ msevents portfolio ingest --source ./ --out ./tmp/portfolio.json --max-file-size-mb 8
+  $ msevents portfolio ingest --source ./skills --include "**/*.md" --json
+  $ OPENAI_API_KEY=... msevents portfolio ingest --source ./skills --embed --embedding-provider openai`)
+  .action(async (opts: {
+    source: string[];
+    out: string;
+    chunkBytes: string;
+    maxFileSizeMb: string;
+    include?: string[];
+    exclude?: string[];
+    embed: boolean;
+    embeddingProvider: 'local' | 'openai';
+    embeddingModel: string;
+    json: boolean;
+  }) => {
+    await ingestPortfolio(opts);
+  });
+
+portfolioCmd
+  .command('query')
+  .description('Search an existing portfolio catalog')
+  .option('--catalog <path>', 'Path to portfolio catalog JSON', 'portfolio-catalog.json')
+  .option('--query <text>', 'Text query over path/keywords')
+  .option('--source <name>', 'Filter by source name')
+  .option('--ext <extension>', 'Filter by extension (example: md, ts, json)')
+  .option('--limit <n>', 'Max results (default: 10)', '10')
+  .option('--json', 'Output as structured JSON', false)
+  .addHelpText('after', `
+Examples:
+  $ msevents portfolio query --query "spec"
+  $ msevents portfolio query --catalog ./tmp/portfolio.json --ext md --limit 5
+  $ msevents portfolio query --source skills --json`)
+  .action(async (opts: {
+    catalog: string;
+    query?: string;
+    source?: string;
+    ext?: string;
+    limit: string;
+    json: boolean;
+  }) => {
+    await queryPortfolio(opts);
   });
 
 program.parse();
